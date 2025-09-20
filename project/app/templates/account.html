@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - AutoShop</title>
+    <link rel="stylesheet" href="static/css/main.css">
+    <link rel="stylesheet" href="static/css/globals.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <span class="logo-text">AutoShop</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index" class="nav-link">Home</a>
+                    <a href="calculator" class="nav-link">Calculator</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div id="auth-section">
+                    <a href="register" class="btn btn-primary">Sign In / Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Profile Header -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h2 class="card-title">👤 My Profile</h2>
+                </div>
+                <div class="card-content">
+                    <div style="display: flex; align-items: flex-start; gap: 1.5rem;">
+                        <div style="position: relative;">
+                            <div class="avatar large" id="user-avatar">
+                                <span id="user-initials">U</span>
+                            </div>
+                            <button class="btn btn-outline" style="position: absolute; bottom: -5px; right: -5px; padding: 0.25rem; font-size: 0.8rem;">📷</button>
+                        </div>
+                        
+                        <div style="flex: 1;">
+                            <div id="profile-view">
+                                <h2 id="user-nickname">User</h2>
+                                <p style="color: #666; margin-bottom: 1rem;" id="user-email">user@example.com</p>
+                                
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    <div><strong>Phone:</strong> <span id="user-phone">+7 (999) 123-45-67</span></div>
+                                    <div><strong>Location:</strong> <span id="user-location">Moscow, Russia</span></div>
+                                    <div><strong>Rating:</strong> <span id="user-rating">⭐ 4.8/5 (12 reviews)</span></div>
+                                </div>
+                                
+                                <p style="color: #666; margin-bottom: 1rem;" id="user-bio">Car enthusiast and dealer with 5+ years of experience</p>
+                                
+                                <button class="btn btn-primary" onclick="toggleEdit()">✏️ Edit Profile</button>
+                            </div>
+                            
+                            <div id="profile-edit" class="hidden">
+                                <form id="profile-form" onsubmit="saveProfile(event)">
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label">Nickname</label>
+                                            <input type="text" class="form-input" id="edit-nickname" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-input" id="edit-email" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Phone</label>
+                                            <input type="text" class="form-input" id="edit-phone">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Location</label>
+                                            <input type="text" class="form-input" id="edit-location">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bio</label>
+                                        <textarea class="form-textarea" id="edit-bio" rows="3"></textarea>
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                        <button type="button" class="btn btn-outline" onclick="toggleEdit()">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab-list">
+                    <button class="tab-button active" onclick="showAccountTab('offers')">🚗 My Offers (<span id="offers-count">0</span>)</button>
+                    <button class="tab-button" onclick="showAccountTab('reviews')">⭐ Reviews (<span id="reviews-count">0</span>)</button>
+                    <button class="tab-button" onclick="showAccountTab('notifications')">🔔 Notifications (<span id="notifications-count">3</span>)</button>
+                </div>
+
+                <!-- My Offers Tab -->
+                <div class="tab-content active" id="offers-tab">
+                    <div class="card">
+                        <div class="card-content" id="offers-content">
+                            <div class="text-center" style="padding: 2rem;">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">🚗</div>
+                                <p style="color: #666; margin-bottom: 1rem;">You haven't posted any offers yet</p>
+                                <button class="btn btn-primary">Create Your First Offer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-content" id="reviews-tab">
+                    <div class="card">
+                        <div class="card-content" id="reviews-content">
+                            <!-- Reviews will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="notifications-tab">
+                    <div class="card">
+                        <div class="card-content" id="notifications-content">
+                            <div class="notification-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #e0e0e0;">
+                                <div style="color: #007bff; font-size: 1.2rem;">💬</div>
+                                <div style="flex: 1;">
+                                    <p>New message about BMW X5</p>
+                                    <p style="font-size: 0.9rem; color: #666;">2 hours ago</p>
+                                </div>
+                                <button class="btn btn-outline btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Mark as read</button>
+                            </div>
+                            
+                            <div class="notification-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #e0e0e0;">
+                                <div style="color: #28a745; font-size: 1.2rem;">⭐</div>
+                                <div style="flex: 1;">
+                                    <p>Your offer Toyota Camry received a new review</p>
+                                    <p style="font-size: 0.9rem; color: #666;">1 day ago</p>
+                                </div>
+                                <button class="btn btn-outline btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Mark as read</button>
+                            </div>
+                            
+                            <div class="notification-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0;">
+                                <div style="color: #ffc107; font-size: 1.2rem;">🚨</div>
+                                <div style="flex: 1;">
+                                    <p>Price drop alert for Mercedes C-Class</p>
+                                    <p style="font-size: 0.9rem; color: #666;">2 days ago</p>
+                                </div>
+                                <button class="btn btn-outline btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Mark as read</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/data.js"></script>
+    <script src="static/js/auth.js"></script>
+    <script src="static/js/account.js"></script>
+</body>
+</html>

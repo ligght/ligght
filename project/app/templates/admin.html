@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AutoShop</title>
+    <link rel="stylesheet" href="static/css/main.css">
+    <link rel="stylesheet" href="static/css/globals.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <span class="logo-text">AutoShop</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index" class="nav-link">Home</a>
+                    <a href="calculator" class="nav-link">Calculator</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div id="auth-section">
+                    <a href="register" class="btn btn-primary">Sign In / Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Admin Header -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h2 class="card-title">🛡️ Admin Dashboard</h2>
+                </div>
+                <div class="card-content">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="avatar large" id="admin-avatar">
+                            <span id="admin-initials">A</span>
+                        </div>
+                        <div>
+                            <h3 id="admin-nickname">Administrator</h3>
+                            <p style="color: #666;" id="admin-email">admin@example.com</p>
+                            <span class="badge badge-danger">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div class="card">
+                    <div class="card-content" style="padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2rem; color: #007bff; margin-bottom: 0.5rem;">👥</div>
+                        <div style="font-size: 2rem; font-weight: bold; " id="total-users">{{ users_count }}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Total Users</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content" style="padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2rem; color: #28a745; margin-bottom: 0.5rem;">🚗</div>
+                        <div style="font-size: 2rem; font-weight: bold;" id="total-offers">{{ carOffers_count }}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Total Offers</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content" style="padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2rem; color: #ffc107; margin-bottom: 0.5rem;">⚠️</div>
+                        <div style="font-size: 2rem; font-weight: bold;" id="carOffers_moderation">{{ carOffers_moderation }}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Pending Offers</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content" style="padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2rem; color: #dc3545; margin-bottom: 0.5rem;">🔔</div>
+                        <div style="font-size: 2rem; font-weight: bold;" id="urgent-issues">3</div>
+                        <div style="font-size: 0.9rem; color: #666;">Urgent Issues</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab-list">
+                    <button class="tab-button active" onclick="showAdminTab('offers')">🚗 Pending Offers (2)</button>
+                    <button class="tab-button" onclick="showAdminTab('users')">👥 Pending Users (2)</button>
+                    <button class="tab-button" onclick="showAdminTab('notifications')">🔔 Notifications (4)</button>
+                </div>
+
+                <!-- Pending Offers Tab -->
+                <div class="tab-content active" id="offers-tab">
+                    <div class="card">
+                        <div class="card-content">
+                            <div id="pending-offers-list">
+                                <div style="padding: 1rem 0; border-bottom: 1px solid #e0e0e0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                        <h4>BMW 3 Series 2022</h4>
+                                        <span class="badge badge-secondary">Pending Review</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                        <div><strong>Price:</strong> 3,500,000 ₽</div>
+                                        <div><strong>Year:</strong> 2022</div>
+                                        <div><strong>Seller:</strong> NewUser123</div>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;"><strong>Submitted:</strong> 06.12.2024</div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-primary" onclick="approveOffer('pending-1')">✅ Approve</button>
+                                        <button class="btn btn-danger" onclick="rejectOffer('pending-1')">❌ Reject</button>
+                                    </div>
+                                </div>
+                                
+                                <div style="padding: 1rem 0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                        <h4>Audi A4 2021</h4>
+                                        <span class="badge badge-secondary">Pending Review</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                        <div><strong>Price:</strong> 2,800,000 ₽</div>
+                                        <div><strong>Year:</strong> 2021</div>
+                                        <div><strong>Seller:</strong> CarSeller456</div>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;"><strong>Submitted:</strong> 06.12.2024</div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-primary" onclick="approveOffer('pending-2')">✅ Approve</button>
+                                        <button class="btn btn-danger" onclick="rejectOffer('pending-2')">❌ Reject</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Users Tab -->
+                <div class="tab-content" id="users-tab">
+                    <div class="card">
+                        <div class="card-content">
+                            <div id="pending-users-list">
+                                <div style="padding: 1rem 0; border-bottom: 1px solid #e0e0e0;">
+                                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                        <div class="avatar">
+                                            <span>NC</span>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                                <div>
+                                                    <h4>NewCarDealer</h4>
+                                                    <p style="color: #666; font-size: 0.9rem;">newuser@example.com</p>
+                                                </div>
+                                                <span class="badge badge-secondary">Pending Review</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;"><strong>Registration Date:</strong> 06.12.2024</div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-primary" onclick="approveUser('pending-user-1')">✅ Approve</button>
+                                        <button class="btn btn-danger" onclick="blockUser('pending-user-1')">🚫 Block Account</button>
+                                    </div>
+                                </div>
+                                
+                                <div style="padding: 1rem 0;">
+                                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                        <div class="avatar">
+                                            <span>QS</span>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                                <div>
+                                                    <h4>QuickSeller</h4>
+                                                    <p style="color: #666; font-size: 0.9rem;">suspicious@example.com</p>
+                                                </div>
+                                                <span class="badge badge-secondary">Pending Review</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;"><strong>Registration Date:</strong> 06.12.2024</div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-primary" onclick="approveUser('pending-user-2')">✅ Approve</button>
+                                        <button class="btn btn-danger" onclick="blockUser('pending-user-2')">🚫 Block Account</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="notifications-tab">
+                    <div class="card">
+                        <div class="card-content">
+                            <div style="padding: 1rem 0; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: #dc3545; font-size: 1.2rem;">👥</div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                            <p>New user registration requires approval: NewCarDealer</p>
+                                            <span class="badge badge-danger">Urgent</span>
+                                        </div>
+                                        <p style="font-size: 0.9rem; color: #666;">30 minutes ago</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm">Dismiss</button>
+                            </div>
+                            
+                            <div style="padding: 1rem 0; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: #ffc107; font-size: 1.2rem;">🚗</div>
+                                    <div style="flex: 1;">
+                                        <p>Car offer flagged for review: BMW 3 Series 2022</p>
+                                        <p style="font-size: 0.9rem; color: #666;">1 hour ago</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm">Dismiss</button>
+                            </div>
+                            
+                            <div style="padding: 1rem 0; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: #dc3545; font-size: 1.2rem;">⚠️</div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                            <p>Multiple reports on user: QuickSeller</p>
+                                            <span class="badge badge-danger">Urgent</span>
+                                        </div>
+                                        <p style="font-size: 0.9rem; color: #666;">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm">Dismiss</button>
+                            </div>
+                            
+                            <div style="padding: 1rem 0; display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: #28a745; font-size: 1.2rem;">🔧</div>
+                                    <div style="flex: 1;">
+                                        <p>System backup completed successfully</p>
+                                        <p style="font-size: 0.9rem; color: #666;">6 hours ago</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm">Dismiss</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Alert -->
+            <div class="alert alert-info mt-3">
+                <strong>🛡️ Security Notice:</strong> All admin actions are logged for security purposes. 
+                Exercise caution when blocking user accounts as this action will immediately terminate their session.
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/auth.js"></script>
+    <script src="static/js/admin.js"></script>
+</body>
+</html>

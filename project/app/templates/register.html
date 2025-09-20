@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Register - AutoShop</title>
+    <link rel="stylesheet" href="static/css/main.css">
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <span class="logo-text">AutoShop</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index" class="nav-link">Home</a>
+                    <a href="calculator" class="nav-link">Calculator</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container" style="max-width: 500px; margin: 2rem auto;">
+            
+            <!-- Authentication Form -->
+            <div class="card" id="auth-form">
+                <div class="card-header text-center">
+                    <h1 class="card-title">Welcome to AutoShop</h1>
+                </div>
+                <div class="card-content">
+                    <!-- Tab Navigation -->
+                    <div class="tabs">
+                        <div class="tab-list">
+                            <button class="tab-button active" onclick="showTab('signup')">Sign Up</button>
+                            <button class="tab-button" onclick="showTab('signin')">Sign In</button>
+                        </div>
+                        
+                        <!-- Sign Up Form -->
+                        <div class="tab-content active" id="signup-tab">
+                            <form method="post"id="signup-form" action = "/users/register">
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" id="user_email" name="email" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Nickname</label>
+                                    <input type="text" class="form-input" id="user_nick" name="nickname" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-input" id="user_password" name="password" required minlength="6">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-input" id="user_confirm_password" name="confirmPassword" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Captcha: <span id="captcha-question">3 + 5</span> = ?</label>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <input type="number" class="form-input" id="captcha-answer" required>
+                                        <button type="button" class="btn btn-outline" onclick="generateCaptcha()">🔄</button>
+                                    </div>
+                                </div>
+            
+                                
+                                <button type="button" onclick="handleSignup()" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                            </form>
+                                
+
+        
+                        </div>
+                        
+                        <!-- Sign In Form -->
+                        <div class="tab-content" id="signin-tab">
+                            <form id="signin-form" onsubmit="handleSignin(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" name="email" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-input" name="password" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Captcha: <span id="captcha-question-signin">7 - 3</span> = ?</label>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <input type="number" class="form-input" id="captcha-answer-signin" required>
+                                        <button type="button" class="btn btn-outline" onclick="generateCaptchaSignin()">🔄</button>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                                
+                                <div class="text-center mt-3" style="margin-top: 1rem;">
+                                    <p style="font-size: 0.9rem; color: #666;">Demo accounts:</p>
+                                    <p style="font-size: 0.8rem; color: #666;">dealer@example.com (CarDealer123)</p>
+                                    <p style="font-size: 0.8rem; color: #666;">admin@example.com (Administrator)</p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2FA Form -->
+            <div class="card hidden" id="twofa-form">
+                <div class="card-header text-center">
+                    <h2 class="card-title">🛡️ Two-Factor Authentication</h2>
+                </div>
+                <div class="card-content">
+                    <div class="text-center mb-3">
+                        <p>We've sent a verification code to <strong id="user-email"></strong></p>
+                        <div class="badge badge-secondary mt-2">Demo: Use code 123456</div>
+                    </div>
+                    
+                    <form id="verify-form" onsubmit="handleVerification(event)">
+                        <div class="form-group">
+                            <label class="form-label">Verification Code</label>
+                            <input type="text" class="form-input" id="verification-code" placeholder="Enter 6-digit code" maxlength="6" required>
+                        </div>
+                        
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Verify</button>
+                            <button type="button" class="btn btn-outline" onclick="goBackToAuth()">Back</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/data.js"></script>
+    <script src="static/js/auth.js"></script>
+    <script src="static/js/register.js"></script>
+</body>
+</html>

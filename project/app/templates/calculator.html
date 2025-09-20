@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - AutoShop</title>
+    <link rel="stylesheet" href="static/css/main.css">
+    <link rel="stylesheet" href="static/css/globals.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <span class="logo-text">AutoShop</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index" class="nav-link">Home</a>
+                    <a href="calculator" class="nav-link active">Calculator</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div id="auth-section">
+                    <a href="register" class="btn btn-primary">Sign In / Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto;">
+                
+                <!-- Basic Calculator -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🧮 Basic Calculator</h2>
+                    </div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 1rem;">
+                            <div id="calculator-display" style="background: #f5f5f5; padding: 1rem; border-radius: 4px; text-align: right; font-size: 1.5rem; font-family: monospace; min-height: 2rem;">0</div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
+                            <button class="btn btn-secondary" onclick="clearCalculator()">C</button>
+                            <button class="btn btn-secondary" onclick="appendToCalculator('/')">/</button>
+                            <button class="btn btn-secondary" onclick="appendToCalculator('*')">×</button>
+                            <button class="btn btn-secondary" onclick="appendToCalculator('-')">-</button>
+                            
+                            <button class="btn btn-outline" onclick="appendToCalculator('7')">7</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('8')">8</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('9')">9</button>
+                            <button class="btn btn-secondary" onclick="appendToCalculator('+')" style="grid-row: span 2;">+</button>
+                            
+                            <button class="btn btn-outline" onclick="appendToCalculator('4')">4</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('5')">5</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('6')">6</button>
+                            
+                            <button class="btn btn-outline" onclick="appendToCalculator('1')">1</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('2')">2</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('3')">3</button>
+                            <button class="btn btn-primary" onclick="calculateResult()" style="grid-row: span 2;">=</button>
+                            
+                            <button class="btn btn-outline" onclick="appendToCalculator('0')" style="grid-column: span 2;">0</button>
+                            <button class="btn btn-outline" onclick="appendToCalculator('.')">.</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Calculator -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">💳 Loan Calculator</h2>
+                    </div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 1.5rem;">
+                            <label class="form-label">Loan Amount: <span id="loan-amount-display">3,000,000 ₽</span></label>
+                            <input type="range" id="loan-amount" min="100000" max="10000000" step="50000" value="3000000" style="width: 100%; margin-bottom: 0.5rem;" oninput="updateLoanCalculation()">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #666;">
+                                <span>100,000 ₽</span>
+                                <span>10,000,000 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label class="form-label">Duration: <span id="loan-duration-display">5 years</span></label>
+                            <input type="range" id="loan-duration" min="1" max="10" step="1" value="5" style="width: 100%; margin-bottom: 0.5rem;" oninput="updateLoanCalculation()">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #666;">
+                                <span>1 year</span>
+                                <span>10 years</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label class="form-label">Interest Rate: <span class="badge badge-secondary">12% per year</span></label>
+                        </div>
+                        
+                        <div style="background: #f5f5f5; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                            <h4 style="margin-bottom: 1rem;">Loan Calculation Results</h4>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Monthly Payment:</span>
+                                <strong id="monthly-payment">0 ₽</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Total Payment:</span>
+                                <strong id="total-payment">0 ₽</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Total Interest:</span>
+                                <strong id="total-interest" style="color: #dc3545;">0 ₽</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/data.js"></script>
+    <script src="static/js/auth.js"></script>
+    <script src="static/js/calculator.js"></script>
+</body>
+</html>

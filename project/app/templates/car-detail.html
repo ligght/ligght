@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Detail - AutoShop</title>
+    <link rel="stylesheet" href="static/css/main.css">  
+    <link rel="stylesheet" href="static/css/globals.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <span class="logo-text">AutoShop</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index" class="nav-link">Home</a>
+                    <a href="calculator" class="nav-link">Calculator</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div id="auth-section">
+                    <a href="register" class="btn btn-primary">Sign In / Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Search Bar -->
+            <div class="search-section mb-3">
+                <div style="display: flex; align-items: center; gap: 1rem; max-width: 800px;">
+                    <button class="btn btn-outline" onclick="goBack()">← Back</button>
+                    <div class="search-bar" style="flex: 1;">
+                        <input type="text" id="search-input" placeholder="Search by car models, brands..." class="search-input">
+                        <button class="btn btn-primary search-btn">🔍 Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                
+                <!-- Left Column - Car Details -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    
+                    <!-- Image Gallery -->
+                    <div class="card">
+                        <div class="card-content" style="padding: 0;">
+                            <div style="position: relative;">
+                                <div id="main-image" style="width: 100%; height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #ccc; border-radius: 8px 8px 0 0;">
+                                    🚗
+                                </div>
+                                <div style="position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-outline" onclick="toggleFavorite()" id="favorite-btn">🤍</button>
+                                    <button class="btn btn-outline">📤</button>
+                                </div>
+                                <div class="status-badge status-open" id="car-status" style="position: absolute; bottom: 1rem; left: 1rem;">open</div>
+                            </div>
+                            
+                            <div id="image-thumbnails" style="display: flex; gap: 0.5rem; padding: 1rem;">
+                                <!-- Thumbnails will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specifications -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Specifications</h3>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem;" id="specifications">
+                                <!-- Specifications will be populated by JS -->
+                            </div>
+                            
+                            <hr style="margin: 1.5rem 0;">
+                            
+                            <div>
+                                <h4 style="margin-bottom: 1rem;">Features</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;" id="features">
+                                    <!-- Features will be populated by JS -->
+                                </div>
+                            </div>
+                            
+                            <hr style="margin: 1.5rem 0;">
+                            
+                            <div style="font-size: 0.9rem; color: #666;" id="additional-info">
+                                <!-- Additional info will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Description</h3>
+                        </div>
+                        <div class="card-content">
+                            <p id="car-description">Car description will be loaded here...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Sidebar -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    
+                    <!-- Price and Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="car-price" style="color: #007bff; margin: 0;">Loading...</h2>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.9rem;" id="quick-specs">
+                                <!-- Quick specs will be populated by JS -->
+                            </div>
+                            
+                            <hr style="margin: 1rem 0;">
+                            
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <button class="btn btn-primary" onclick="contactSeller()" style="width: 100%;">💬 Contact Seller</button>
+                                <button class="btn btn-outline" onclick="callSeller()" style="width: 100%;">📞 Call Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seller Information -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Seller Information</h3>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; border-radius: 6px; cursor: pointer;" onclick="viewSeller()" id="seller-info">
+                                <div class="avatar" id="seller-avatar">
+                                    <span id="seller-initials">S</span>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h4 id="seller-nickname">Seller Name</h4>
+                                    <div style="display: flex; align-items: center; gap: 0.25rem; font-size: 0.9rem; color: #666;">
+                                        <span>⭐</span>
+                                        <span id="seller-rating">4.8/5 (24 reviews)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr style="margin: 1rem 0;">
+                            
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span>📍</span>
+                                    <span id="seller-location">Moscow, Russia</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span>✉️</span>
+                                    <span>Available via messaging</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-outline" onclick="viewSeller()" style="width: 100%; margin-top: 1rem;">View Seller Profile</button>
+                        </div>
+                    </div>
+
+                    <!-- Listing Details -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Listing Details</h3>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: #666;">Listed:</span>
+                                    <span id="listing-date">Loading...</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: #666;">Views:</span>
+                                    <span>147</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: #666;">Favorites:</span>
+                                    <span>12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/data.js"></script>
+    <script src="static/js/auth.js"></script>
+    <script src="static/js/car-detail.js"></script>
+</body>
+</html>

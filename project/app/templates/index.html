@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoShop - Online Car Marketplace</title>
+    <link rel="stylesheet" type = "text/css" href="static/css/main.css">
+    <link rel="stylesheet" type = text/css href="static/css/globals.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <span class="logo-text">AutoShop</span>
+                </div>
+                <div class="nav-links">
+                    <a href="/index" class="nav-link active">Home</a>
+                    <a href="/calculator" class="nav-link">Calculator</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div id="auth-section">
+                    <a href="/register" class="btn btn-primary">Sign In / Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Search Bar -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search by car models, brands..." class="search-input">
+                    <button class="btn btn-primary search-btn">🔍 Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Offers -->
+        <section class="latest-section">
+            <div class="latest-offers container">
+                <h2>Latest Offers</h2>
+                <div class="offers-grid" id="latest-offers">
+                    {% for car in last_carOffers %}
+                    <div class="latest-card" href="{{ car.id }}">
+                        <div class="car-image">
+                            {% if car.images[0] %}
+                            <img src="{{ car.images[0] }}" alt="{{ car.brand }} {{ car.model }} {{ car.year }}">
+                            {% else %}
+                            🚗
+                            {% endif %}
+                            <div class="status-badge status-{{ car.status }}">{{ car.status }}</div>
+                        </div>
+                        <div class="car-content">
+                            <div class="car-title">{{ car.brand }} {{ car.model }} {{ car.year }}</div>
+                            <div class="car-price">{{ car.price }}</div>
+                            <div class="car-details">
+                                <div>📅 {{ car.year }}</div>
+                                <div>🏃 {{ car.odometer }} km</div>
+                                <div>⚡ {{ car.power }} hp</div>
+                                <div>🚗 {{ car.bodyType }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="container">
+                <h3>🔍 Filters</h3>
+                <div class="filters-grid">
+                    <select id="brand-filter" class="filter-select">
+                        <option value="">All Brands</option>
+                        {%for brand in brands%}
+                            <option value="{{ brand }}">{{ brand }}</option>
+                        {%endfor%}
+                        
+                    </select>
+                    
+                    <select id="body-filter" class="filter-select">
+                        <option value="">All Body Types</option>
+                        {%for body in bodies%}
+                            <option value="{{ body }}">{{ body }}</option>
+                        {%endfor%}
+        
+                        
+                    </select>
+                    
+                    <select id="drive-filter" class="filter-select">
+                        <option value="">All Drives</option>
+                        {%for drive in drives%}
+                            <option value="{{ drive }}">{{ drive }}</option>
+                        {%endfor%}
+                        
+                    </select>
+                    
+                    <div class="price-filters">
+                        <input type="number" id="min-price" placeholder="Min Price" class="filter-input">
+                        <input type="number" id="max-price" placeholder="Max Price" class="filter-input">
+                    </div>
+                    
+                    <div class="power-filters">
+                        <input type="number" id="min-power" placeholder="Min Power" class="filter-input">
+                        <input type="number" id="max-power" placeholder="Max Power" class="filter-input">
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </section>
+
+        <!-- Car Offers -->
+        <section class="offers-section">
+            <div class="container">
+                <h2>All Offers (<span id="offers-count">{{ cars_count }}</span>)</h2>
+                <div class="offers-grid" id="all-offers">
+                    {% for car in carOffer %}
+                    <div class="latest-card" href="{{ car.id }}">
+                        <div class="car-image">
+                            {% if car.images[0] %}
+                            <img src="{{ car.images[0] }}" alt="{{ car.brand }} {{ car.model }} {{ car.year }}">
+                            {% else %}
+                            🚗
+                            {% endif %}
+                            <div class="status-badge status-{{ car.status }}">{{ car.status }}</div>
+                        </div>
+                        <div class="car-content">
+                            <div class="car-title">{{ car.brand }} {{ car.model }} {{ car.year }}</div>
+                            <div class="car-price">{{ car.price }}</div>
+                            <div class="car-details">
+                                <div>📅 {{ car.year }}</div>
+                                <div>🏃 {{ car.odometer }} km</div>
+                                <div>⚡ {{ car.power }} hp</div>
+                                <div>🚗 {{ car.bodyType }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% endfor %}
+                    <!-- All offers will be populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="static/js/auth.js"></script>
+    <script src="static/js/home.js"></script>
+</body>
+</html>
